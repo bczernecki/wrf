@@ -1,0 +1,10 @@
+# Środowisko Pythona do map z WRF:  mamba env create -f wizualizacja/environment.yml
+name: wrfpy
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - wrf-python
+  - cartopy
+  - netcdf4
+  - matplotlib

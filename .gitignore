@@ -1,0 +1,9 @@
+# dane i wyniki – duże, nie trzymamy w repozytorium
+geog/
+gfs_*/
+wps/
+wrf/
+*.nc
+wrfout_*
+*.png
+!docs/img/*.png

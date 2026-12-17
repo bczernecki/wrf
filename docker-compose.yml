@@ -1,0 +1,20 @@
+# Alternatywa dla skrypty/start.sh:
+#   docker compose build              # budowa obrazu (raz)
+#   docker compose run --rm wrf       # powłoka w kontenerze, repozytorium w /zajecia
+# Na Linuksie, żeby pliki nie należały do roota:
+#   WRF_UID=$(id -u) WRF_GID=$(id -g) docker compose run --rm wrf
+services:
+  wrf:
+    build: ./docker
+    image: ${WRF_OBRAZ:-mmpa-wrf}
+    working_dir: /zajecia
+    user: "${WRF_UID:-0}:${WRF_GID:-0}"
+    environment:
+      - HOME=/tmp
+    volumes:
+      - .:/zajecia                  # katalog repozytorium <-> /zajecia
+      # dane geograficzne trzymane gdzie indziej (tylko do odczytu):
+      # - /sciezka/do/geog:/zajecia/geog:ro
+    stdin_open: true
+    tty: true
+    command: bash
